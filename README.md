@@ -29,3 +29,9 @@ output:
 ## expected behavior
 
 The response should be `true` because the user type has a `*` relation to the document `document_1`.
+
+## suspected issue
+
+https://github.com/aserto-dev/go-edge-ds/blob/main/pkg/ds/check.go#L49
+
+validating that all subjects checked must have a relation existing relation row. but in this case, we have a relation for `*`, so this check will fail.
