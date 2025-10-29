@@ -1,0 +1,16 @@
+{
+  "objects": [
+    {
+      "type": "document",
+      "id": "document_1",
+      "display_name": "Document 1",
+      "properties": {}
+    },
+    {
+      "type": "user",
+      "id": "anonymous",
+      "display_name": "Anonymous User",
+      "properties": {}
+    }
+  ]
+}

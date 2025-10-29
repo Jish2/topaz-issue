@@ -1,0 +1,70 @@
+services:
+  topaz:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM ghcr.io/aserto-dev/topaz:latest
+        COPY policies/src /policies
+    command: ["run", "--config-file", "/config-local.yaml"]
+    container_name: topaz-container
+    environment:
+      - TOPAZ_POLICIES_DIR=/policies
+      - TOPAZ_CERTS_DIR=/certs
+      - TOPAZ_DB_DIR=/db
+    ports:
+      - 8080:8080 # console http
+      - 8081:8081 # console grpc
+      - 8282:8282 # authorizer grpc
+      - 8383:8383 # authoirzer http
+      - 9292:9292 # directory grpc
+      - 9393:9393 # directory http
+      - 9494:9494 # healthcheck
+      - 9696:9696 # metrics
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "9494"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    volumes:
+      - ./config-local.yaml:/config-local.yaml
+      - ./certs:/certs
+      - ./db:/db
+      - ./data:/data
+    develop:
+      watch:
+        - action: rebuild
+          path: ./policies/src/
+          target: /policies
+  # this is a temporary container to setup the manifest in the topaz container
+  topaz-setup:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM ghcr.io/aserto-dev/topaz:latest
+        RUN apk add --no-cache yq
+    container_name: topaz-setup-container
+    depends_on:
+      topaz:
+        condition: service_healthy
+    environment:
+      - TOPAZ_BIN=/app/topaz
+      - USER=${USER}
+    entrypoint: ["/bin/sh"]
+    command: [
+        "-c",
+        "cd /app && \
+        ./topaz directory set manifest \
+        --host=topaz:9292 \
+        --no-check \
+        --insecure /data/manifest.yaml && \
+        sh /seeds/seed.sh topaz:9292",
+      ]
+    volumes:
+      - ./manifest.yaml:/data/manifest.yaml:ro
+      - ./seeds:/seeds
+    restart: "no"
+    develop:
+      watch:
+        - action: restart
+          path: ./manifest.yaml

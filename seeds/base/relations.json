@@ -1,0 +1,11 @@
+{
+  "relations": [
+    {
+      "subject_type": "user",
+      "subject_id": "*",
+      "relation": "viewer",
+      "object_type": "document",
+      "object_id": "document_1"
+    }
+  ]
+}
