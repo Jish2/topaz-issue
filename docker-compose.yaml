@@ -54,11 +54,8 @@ services:
     command: [
         "-c",
         "cd /app && \
-        ./topaz directory set manifest \
-        --host=topaz:9292 \
-        --no-check \
-        --insecure /data/manifest.yaml && \
-        sh /seeds/seed.sh topaz:9292",
+        /app/topaz directory set manifest --host=topaz:9292 --no-check --insecure /data/manifest.yaml && \
+        /app/topaz directory import --no-check -i --host=topaz:9292 -d /seeds/",
       ]
     volumes:
       - ./manifest.yaml:/data/manifest.yaml:ro
