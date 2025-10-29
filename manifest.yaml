@@ -19,3 +19,7 @@ types:
 
     permissions:
       can_read: viewer
+
+  group:
+    relations:
+      member: user

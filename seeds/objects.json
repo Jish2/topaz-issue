@@ -11,6 +11,12 @@
       "id": "anonymous",
       "display_name": "Anonymous User",
       "properties": {}
+    },
+    {
+      "type": "group",
+      "id": "test-group",
+      "display_name": "Test Group",
+      "properties": {}
     }
   ]
 }
