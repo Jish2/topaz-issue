@@ -38,11 +38,7 @@ services:
           target: /policies
   # this is a temporary container to setup the manifest in the topaz container
   topaz-setup:
-    build:
-      context: .
-      dockerfile_inline: |
-        FROM ghcr.io/aserto-dev/topaz:latest
-        RUN apk add --no-cache yq
+    image: ghcr.io/aserto-dev/topaz:latest
     container_name: topaz-setup-container
     depends_on:
       topaz:
